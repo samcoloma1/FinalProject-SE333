@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuite tests="54" failures="0" name="org.apache.commons.lang3.ValidateTest" time="0.005" errors="0" skipped="0">
+  <properties>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="java.vm.version" value="23.0.1+11"/>
+    <property name="sun.boot.library.path" value="/Users/samcoloma/.sdkman/candidates/java/23.0.1-tem/lib"/>
+    <property name="maven.multiModuleProjectDirectory" value="/Users/samcoloma/Downloads/final_project_se333_Coloma/codebase"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="guice.disable.misplaced.annotation.check" value="true"/>
+    <property name="path.separator" value=":"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="user.dir" value="/Users/samcoloma/Downloads/final_project_se333_Coloma/codebase"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="java.runtime.version" value="23.0.1+11"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="java.io.tmpdir" value="/var/folders/xg/nqhnv27d0_b4mjs1ypfz0jz00000gn/T/"/>
+    <property name="line.separator" value="
+"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="classworlds.conf" value="/Users/samcoloma/.sdkman/candidates/maven/current/bin/m2.conf"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/Users/samcoloma/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="maven.conf" value="/Users/samcoloma/.sdkman/candidates/maven/current/conf"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="java.class.version" value="67.0"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="maven.test.failure.ignore" value="true"/>
+    <property name="os.version" value="14.2.1"/>
+    <property name="library.jansi.path" value="/Users/samcoloma/.sdkman/candidates/maven/current/lib/jansi-native"/>
+    <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="user.home" value="/Users/samcoloma"/>
+    <property name="user.timezone" value="America/Chicago"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.specification.version" value="23"/>
+    <property name="user.name" value="samcoloma"/>
+    <property name="java.class.path" value="/Users/samcoloma/.sdkman/candidates/maven/current/boot/plexus-classworlds-2.9.0.jar"/>
+    <property name="java.vm.specification.version" value="23"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="sun.java.command" value="org.codehaus.plexus.classworlds.launcher.Launcher -Dmaven.test.failure.ignore=true clean test jacoco:report"/>
+    <property name="java.home" value="/Users/samcoloma/.sdkman/candidates/java/23.0.1-tem"/>
+    <property name="apple.awt.application.name" value="Launcher"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.version" value="23.0.1"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="maven.home" value="/Users/samcoloma/.sdkman/candidates/maven/current"/>
+    <property name="file.separator" value="/"/>
+    <property name="java.version.date" value="2024-10-15"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="java.vendor.version" value="Temurin-23.0.1+11"/>
+    <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+  </properties>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankNotBlankStringWithNewlinesShouldNotThrow" time="0.001"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotNull1" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotNull2" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankNullStringShouldThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankMsgEmptyStringShouldThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testIsAssignableExceptionMessage" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testValidIndex_array" time="0.002"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankMsgBlankStringShouldThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testValidIndex_charSequence" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testValidIndex_withMessage_collection" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankReturnValues1" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankReturnValues2" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testInclusiveBetween_withMessage" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testMatchesPattern" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotEmptyMap1" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotEmptyMap2" time="0.001"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testIsInstanceOf" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testValidIndex_withMessage_charSequence" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankBlankStringWithNewlinesShouldThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankMsgNotBlankStringWithWhitespacesShouldNotThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankNotBlankStringShouldNotThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testIsAssignable" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankMsgNotBlankStringShouldNotThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testValidIndex_withMessage_array" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNoNullElementsCollection1" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNoNullElementsCollection2" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testExclusiveBetween" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testInclusiveBetween" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankEmptyStringShouldThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankMsgNullStringShouldThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankMsgNotBlankStringWithNewlinesShouldNotThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testIsAssignable_withMessage" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotEmptyString1" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotEmptyString2" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotEmptyCollection1" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotEmptyCollection2" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankMsgBlankStringWithWhitespacesShouldThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotEmptyArray1" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotEmptyArray2" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testValidIndex_collection" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testMatchesPattern_withMessage" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankNotBlankStringWithWhitespacesShouldNotThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testIsInstanceOfExceptionMessage" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testIsTrue1" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testIsTrue2" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testIsTrue3" time="0.001"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testIsTrue4" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testIsTrue5" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testExclusiveBetween_withMessage" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNotBlankBlankStringWithWhitespacesShouldThrow" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testConstructor" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testIsInstanceOf_withMessage" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNoNullElementsArray1" time="0"/>
+  <testcase classname="org.apache.commons.lang3.ValidateTest" name="testNoNullElementsArray2" time="0"/>
+</testsuite>
