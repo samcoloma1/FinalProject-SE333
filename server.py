@@ -409,6 +409,70 @@ def git_pull_request(
         "gh_error": gh_error,
     }
 
+@mcp.tool()
+def test_quality_metrics() -> dict:
+    """
+    Analyze JUnit test code under codebase/src/test/java.
+
+    Returns:
+      - total_test_files
+      - total_test_methods (@Test)
+      - total_assertions (assertX(...) calls)
+      - avg_assertions_per_test
+      - per_file: list of {file, test_methods, assertions}
+    """
+    test_root = CODEBASE_DIR / "src" / "test" / "java"
+    if not test_root.exists():
+        return {"error": f"No test directory found at {test_root}"}
+
+    test_pattern = re.compile(r"@Test\b")
+    assertion_pattern = re.compile(r"\bassert\w*\s*\(")
+
+    per_file = []
+    total_tests = 0
+    total_asserts = 0
+    total_files = 0
+
+    for java_file in test_root.rglob("*.java"):
+        text = java_file.read_text(encoding="utf-8", errors="ignore")
+        tests = len(test_pattern.findall(text))
+        asserts = len(assertion_pattern.findall(text))
+
+        per_file.append(
+            {
+                "file": str(java_file.relative_to(CODEBASE_DIR)),
+                "test_methods": tests,
+                "assertions": asserts,
+            }
+        )
+
+        total_files += 1
+        total_tests += tests
+        total_asserts += asserts
+
+    avg = (total_asserts / total_tests) if total_tests > 0 else 0.0
+
+    return {
+        "total_test_files": total_files,
+        "total_test_methods": total_tests,
+        "total_assertions": total_asserts,
+        "avg_assertions_per_test": round(avg, 2),
+        "per_file": per_file,
+    }
+
+
+@mcp.tool()
+def quality_dashboard() -> dict:
+    """
+    Combined quality dashboard.
+
+    Returns:
+      - coverage: result from parse_coverage()
+      - test_metrics: result from test_quality_metrics()
+    """
+    coverage = parse_coverage()
+    metrics = test_quality_metrics()
+    return {"coverage": coverage, "test_metrics": metrics}
 
 
 # ----------------- Start MCP server ----------------- #
