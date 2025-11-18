@@ -1,5 +1,5 @@
 Manifest-Version: 1.0
-Bnd-LastModified: 1763436812231
+Bnd-LastModified: 1763438818627
 Build-Jdk: 23.0.1
 Built-By: samcoloma
 Bundle-Description: Commons Lang, a package of Java utility classes for 
