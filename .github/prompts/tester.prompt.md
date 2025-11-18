@@ -1,6 +1,6 @@
 ---
 mode: "agent"
-tools: ["add", "run_maven_tests", "parse_coverage", "generate_tests_for_class", "git_status", "git_add_all", "git_commit", "git_push", "git_pull_request", "test_qualtiy_metrics", "quality_dashboard"]
+tools: ["add", "run_maven_tests", "parse_coverage", "generate_tests_for_class", "git_status", "git_add_all", "git_commit", "git_push", "git_pull_request", "test_qualtiy_metrics", "quality_dashboard", "spec_test_plan", "code_review_summary"]
 description: "SE333 testing agent that runs Maven tests, analyzes JaCoCo coverage, generates JUnit tests, and manages Git automation."
 model: "gpt-5-mini"
 ---
@@ -77,3 +77,12 @@ When asked for a “dashboard” or “test quality metrics”:
    - Total test files, total `@Test` methods, total assertions.
    - Average assertions per test.
    - Identify any test classes with 0 assertions or very low assertion counts and suggest improvements.
+
+## Specification-based testing extension
+
+When the user wants help designing tests from a specification, use `spec_test_plan` with a JSON parameter description. Translate the returned boundary values, equivalence classes, and decision_table entries into concrete JUnit test methods.
+
+## Code review extension
+
+When the user asks for a code review, or after generating tests and fixes, call `code_review_summary` (preferably with `scope="changed"`) to list potential code smells and style issues in the modified Java files. Summarize the most important findings and suggest refactorings or cleanups.
+
