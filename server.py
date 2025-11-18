@@ -5,6 +5,12 @@ import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 import re
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import shutil
+import urllib
+
 
 mcp = FastMCP("se333-testing-agent")
 
@@ -193,6 +199,80 @@ def generate_tests_for_class(class_name: str) -> dict:
         "test_class_name": test_class_name,
         "suggested_test_code": suggested_code,
     }
+
+
+def _collect_mcp_tools_info():
+    """
+    Heuristic collection of tools registered in this module / FastMCP instance.
+    Tries several approaches to be robust across FastMCP versions.
+    """
+    tools = []
+
+    # 1) If FastMCP exposes a tools container, try common attribute names
+    for attr in ("tools", "_tools", "registry", "_registry", "registered_tools"):
+        if hasattr(mcp, attr):
+            container = getattr(mcp, attr)
+            # dict-like
+            if isinstance(container, dict):
+                for name, info in container.items():
+                    tools.append({"name": name, "info": str(type(info))})
+                return tools
+            # iterable
+            try:
+                for t in container:
+                    n = getattr(t, "__name__", str(t))
+                    tools.append({"name": n})
+                if tools:
+                    return tools
+            except Exception:
+                pass
+
+    # 2) Fallback: inspect globals in this module for callables defined here
+    for name, obj in globals().items():
+        if callable(obj) and getattr(obj, "__module__", None) == __name__:
+            # skip internal/private helpers
+            if name.startswith("_"):
+                continue
+            # include the function and first docstring line if available
+            doc = (obj.__doc__ or "").strip().splitlines()[0] if obj.__doc__ else ""
+            tools.append({"name": name, "doc": doc})
+
+    # sort by name
+    tools.sort(key=lambda t: t.get("name", ""))
+    return tools
+
+
+class _AgentsHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path != "/agents":
+            self.send_response(404)
+            self.end_headers()
+            self.wfile.write(b"Not Found")
+            return
+
+        agents = _collect_mcp_tools_info()
+        payload = json.dumps({"agents": agents}, indent=2).encode("utf-8")
+
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+
+def _run_agents_http_server(host: str = "127.0.0.1", port: int = 8000):
+    server = HTTPServer((host, port), _AgentsHandler)
+    print(f"/agents HTTP endpoint listening at http://{host}:{port}/agents")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        server.server_close()
+
+
+# Start the small HTTP server in a background thread so mcp.run() can still block
+http_thread = threading.Thread(target=_run_agents_http_server, kwargs={"host": "127.0.0.1", "port": 8000}, daemon=True)
+http_thread.start()
+
 
 # ----------------- Phase 3: Git Automation Tools ----------------- #
 
